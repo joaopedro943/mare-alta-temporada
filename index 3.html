@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maré Alta Temporada | Gestão de imóveis por temporada no Rio de Janeiro</title>
+<meta name="description" content="Gestão completa de imóveis por temporada no Rio de Janeiro: anúncios, limpeza, atendimento aos hóspedes e relatório mensal. Peça uma proposta.">
+<meta name="theme-color" content="#06303f">
+<meta property="og:title" content="Maré Alta Temporada | Gestão de imóveis por temporada no Rio">
+<meta property="og:description" content="Seu imóvel rendendo mais, sem dor de cabeça. Anúncios, limpeza, check-in e atendimento aos hóspedes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --deep:#06303f; --sea:#0b5d7a; --sea2:#127a9b; --foam:#e8f4f6;
+  --sand:#f7f0e4; --sand2:#efe3cf; --coral:#ff6b4a; --coral2:#d9482a; --sun:#ffc857;
+  --ink:#10222b; --mute:#4c616b; --line:#d9e3e6; --white:#fff;
+  --r:20px; --shadow:0 12px 34px rgba(6,48,63,.14);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);color:var(--ink);background:var(--sand);line-height:1.6;font-size:17px;-webkit-text-size-adjust:100%;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);line-height:1.1;letter-spacing:-.015em}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+.eyebrow{display:inline-block;font-weight:700;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--coral2);margin-bottom:.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;cursor:pointer;font:inherit;font-weight:700;padding:.95rem 1.6rem;border-radius:999px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;min-height:50px}
+.btn:active{transform:scale(.98)}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 10px 24px rgba(255,107,74,.38)}
+.btn-coral:hover{background:var(--coral2);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.6);backdrop-filter:blur(4px)}
+.btn-ghost:hover{background:rgba(255,255,255,.26)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+.demo{background:var(--sun);color:#3a2a00;font-size:.84rem;font-weight:600;text-align:center;padding:.5rem 1rem}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(6,48,63,.96);backdrop-filter:blur(8px);box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:800;font-size:1.22rem}
+.logo svg{width:34px;height:34px}
+.menu{display:none;gap:1.7rem;list-style:none;margin-left:auto}
+.menu a{color:#d8ebf0;text-decoration:none;font-weight:500;font-size:.96rem;position:relative;padding:.3rem 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--sun);transition:width .2s}
+.menu a:hover{color:#fff}.menu a:hover::after{width:100%}
+.burger{background:none;border:0;color:#fff;width:48px;height:48px;cursor:pointer;display:grid;place-items:center}
+.burger svg{width:28px;height:28px}
+.mobile{display:none;background:var(--deep);padding:0 4% 1rem}
+.mobile.open{display:block}
+.mobile a{display:block;color:#e4f2f5;text-decoration:none;padding:.95rem 0;border-top:1px solid rgba(255,255,255,.1);font-weight:500}
+.nav .btn{padding:.6rem 1.2rem;min-height:44px;font-size:.92rem;display:none}
+@media(min-width:900px){.menu{display:flex}.burger,.mobile{display:none!important}.nav .btn{display:inline-flex}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#073a52 0%,#0b6a8a 40%,#e9a874 78%,#f6c88e 100%);min-height:620px}
+.hero .wrap{position:relative;z-index:3;padding:4rem 0 14rem}
+.hero .sun{position:absolute;z-index:1;right:12%;bottom:21%;width:min(300px,52vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff3c4 0%,#ffd77a 38%,#ffc857 52%,rgba(255,200,87,0) 71%)}
+.hero .scene{position:absolute;z-index:2;left:0;right:0;bottom:-1px;width:100%;height:min(330px,52vw);min-height:210px}
+.hero h1{font-size:clamp(2.35rem,7.6vw,4.7rem);font-weight:800;max-width:14ch;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero p.lead{font-size:1.18rem;max-width:36ch;margin:1.3rem 0 2rem;color:#e9f5f8}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.chips span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.34);padding:.38rem .85rem;border-radius:999px;font-size:.85rem;font-weight:500}
+@media(min-width:900px){.hero .wrap{padding:3.2rem 0 11.5rem}.hero h1{font-size:clamp(3rem,5.2vw,4.2rem)}.hero .sun{right:15%;bottom:30%;width:340px}.hero .scene{height:340px}}
+@media(max-width:899px){.hero .sun{right:-70px;bottom:24%}}
+
+/* trust band */
+.trust{background:var(--deep);color:#d6eaf0;padding:1.4rem 0}
+.trust ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.trust li{display:flex;align-items:center;gap:.7rem;font-weight:600;font-size:.93rem}
+.trust svg{flex:none;width:26px;height:26px;color:var(--sun)}
+@media(min-width:800px){.trust ul{grid-template-columns:repeat(4,1fr)}}
+
+section{padding:5rem 0}
+.sec-head{max-width:660px;margin-bottom:2.6rem}
+.sec-head h2{font-size:clamp(1.9rem,5vw,2.9rem);color:var(--deep)}
+.sec-head p{color:var(--mute);margin-top:.9rem}
+
+/* about */
+.about{display:grid;gap:2.4rem;align-items:center}
+.about .art{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3.3;background:var(--sea)}
+.about .art svg{width:100%;height:100%}
+.about ul{list-style:none;margin-top:1.5rem;display:grid;gap:.9rem}
+.about li{display:flex;gap:.8rem;align-items:flex-start}
+.about li i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.9rem;margin-top:2px}
+@media(min-width:900px){.about{grid-template-columns:1fr 1fr;gap:4.5rem}}
+
+/* services */
+.services{background:var(--white)}
+.grid{display:grid;gap:1.2rem}
+@media(min-width:640px){.grid.g3{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--sand);border-radius:var(--r);padding:1.8rem;border:1px solid var(--sand2);transition:transform .22s,box-shadow .22s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card .ic{width:54px;height:54px;border-radius:16px;background:var(--deep);color:var(--sun);display:grid;place-items:center;margin-bottom:1.1rem}
+.card .ic svg{width:27px;height:27px}
+.card h3{font-size:1.28rem;margin-bottom:.45rem;color:var(--deep)}
+.card p{color:var(--mute);font-size:.98rem}
+
+/* steps */
+.steps{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.steps::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,transparent 2px 22px)}
+.steps .wrap{position:relative}
+.steps .sec-head h2{color:#fff}
+.step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:1.8rem}
+.step b{font-family:var(--serif);font-size:3rem;color:var(--sun);line-height:1}
+.step h3{margin:.7rem 0 .35rem;font-size:1.28rem}
+.step p{color:#c9e1e7;font-size:.98rem}
+
+/* portfolio */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem}
+.filters button{font:inherit;font-weight:600;font-size:.92rem;border:1.5px solid var(--deep);background:transparent;color:var(--deep);padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;min-height:44px;transition:background .15s,color .15s}
+.filters button:hover{background:rgba(6,48,63,.08)}
+.filters button[aria-pressed="true"]{background:var(--deep);color:#fff}
+.prop{background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .22s}
+.prop:hover{transform:translateY(-5px)}
+.prop[hidden]{display:none}
+.prop .art{aspect-ratio:16/10.5;position:relative;overflow:hidden;background-size:cover;background-position:center}
+.prop .art svg{width:100%;height:100%;transition:transform .5s}
+.prop:hover .art svg{transform:scale(1.04)}
+.prop .tag{position:absolute;left:12px;top:12px;background:rgba(6,48,63,.85);color:#fff;font-size:.74rem;font-weight:600;padding:.28rem .7rem;border-radius:999px}
+.prop .ex{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.9);color:var(--deep);font-size:.7rem;font-weight:700;padding:.25rem .6rem;border-radius:999px}
+.prop .body{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.prop h3{font-size:1.22rem;color:var(--deep)}
+.prop .meta{display:flex;flex-wrap:wrap;gap:.5rem}
+.prop .meta span{background:var(--foam);color:var(--deep);font-size:.82rem;font-weight:600;padding:.25rem .7rem;border-radius:999px}
+.prop a{margin-top:auto;font-weight:700;color:var(--coral2);text-decoration:none}
+.prop a:hover{text-decoration:underline}
+@media(min-width:1100px){#props.grid.g3{grid-template-columns:repeat(4,1fr)}}
+.note{margin-top:1.5rem;font-size:.9rem;color:var(--mute)}
+
+/* audience */
+.audience{background:var(--white)}
+.two{display:grid;gap:1.3rem}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.box{border-radius:var(--r);padding:2.2rem}
+.box.own{background:var(--foam)}
+.box.guest{background:var(--sand2)}
+.box h3{font-size:1.6rem;color:var(--deep);margin-bottom:1rem}
+.box ul{list-style:none;display:grid;gap:.65rem}
+.box li{padding-left:1.7rem;position:relative}
+.box li::before{content:"";position:absolute;left:0;top:.5em;width:11px;height:11px;border-radius:50%;background:var(--coral)}
+
+/* faq */
+details{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.4rem;margin-bottom:.8rem;transition:box-shadow .2s}
+details[open]{box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700;color:var(--deep);list-style:none;display:flex;justify-content:space-between;gap:1rem;min-height:28px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--coral2)}
+details[open] summary::after{content:"–"}
+details p{margin-top:.7rem;color:var(--mute)}
+
+/* contact */
+.contact{background:linear-gradient(160deg,var(--sea),var(--deep));color:#fff}
+.contact .sec-head h2{color:#fff}.contact .sec-head p{color:#c3dfe6}
+.cwrap{display:grid;gap:2.2rem}
+@media(min-width:900px){.cwrap{grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start}}
+.info{display:grid;gap:1rem;margin-top:1.5rem}
+.info div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:1rem 1.2rem}
+.info small{display:block;color:#a6cdd8;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase}
+form{background:var(--white);color:var(--ink);border-radius:var(--r);padding:1.9rem;box-shadow:0 22px 54px rgba(0,0,0,.28);display:grid;gap:1.05rem}
+label{font-weight:600;font-size:.92rem;display:grid;gap:.35rem}
+input,select,textarea{font:inherit;font-size:1rem;padding:.8rem .95rem;border:1.5px solid var(--line);border-radius:12px;background:#fbfdfd;color:var(--ink);width:100%;min-height:50px}
+textarea{min-height:112px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(18,122,155,.3);border-color:var(--sea2)}
+.row{display:grid;gap:1.05rem}
+@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.ok{display:none;background:#e3f6ea;border:1px solid #9fd6b3;color:#14532d;padding:1rem;border-radius:12px;font-weight:600}
+.err{display:none;color:#b42318;font-size:.88rem;font-weight:600}
+
+footer{background:#041f2a;color:#a8c5cd;padding:2.4rem 0;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+footer a{color:#d8ebf0}
+
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);text-decoration:none;transition:transform .15s}
+.fab:hover{transform:scale(1.07)}
+.fab svg{width:28px;height:28px}
+
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="demo">Demonstração de site. Nome, fotos e imóveis são exemplos e serão trocados pelos da sua empresa.</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 16l4-5 3 3 5-7"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3z"/><path d="M14.7 6.3l3-3 3 3-3 3"/></symbol>
+    <symbol id="i-price" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M16.5 7.5C15.6 6.5 14 6 12 6c-2.5 0-4 1.2-4 3s1.5 2.6 4 3 4 1.2 4 3-1.5 3-4 3c-2 0-3.8-.6-4.7-1.8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.9 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1-1.3-1.9-1-.8.6a4 4 0 0 1-1.9-1.9l.6-.8-1-1.9z"/></symbol>
+
+    <!-- padrão de janelas -->
+    <pattern id="win" width="15" height="17" patternUnits="userSpaceOnUse"><rect x="3.5" y="4" width="8" height="9" rx="1.5" fill="#0b5d7a" opacity=".85"/></pattern>
+    <pattern id="winl" width="15" height="17" patternUnits="userSpaceOnUse"><rect x="3.5" y="4" width="8" height="9" rx="1.5" fill="#ffd77a"/></pattern>
+    <pattern id="wint" width="12" height="14" patternUnits="userSpaceOnUse"><rect x="2.5" y="3" width="7" height="8" rx="1" fill="#0b5d7a" opacity=".8"/></pattern>
+    <!-- calçadão em ondas -->
+    <pattern id="calc" width="44" height="18" patternUnits="userSpaceOnUse"><rect width="44" height="18" fill="#f6f0e4"/><path d="M0 9Q11 -1 22 9T44 9V18H0Z" fill="#26343b"/></pattern>
+
+    <symbol id="palm" viewBox="0 0 120 220">
+      <path d="M62 220C60 160 58 110 66 60" stroke="#052a38" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g fill="#052a38"><path d="M66 60C40 40 18 46 4 66 28 54 46 56 66 60z"/><path d="M66 60C50 28 76 8 102 14 78 24 72 40 66 60z"/><path d="M66 60C86 34 112 40 118 62 98 52 82 54 66 60z"/><path d="M66 60C32 52 24 24 38 4 44 30 56 44 66 60z"/><path d="M66 60C60 82 84 98 100 92 82 82 74 74 66 60z"/><path d="M66 60C74 82 48 98 32 92 50 82 58 74 66 60z"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo" aria-label="Maré Alta Temporada, início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ffc857"/><path d="M3 20c3-3 6-3 9 0s6 3 9 0 5-2 8 0v12H3z" fill="#0b5d7a"/><path d="M3 25c3-3 6-3 9 0s6 3 9 0 5-2 8 0v7H3z" fill="#06303f"/></svg>
+      Maré Alta
+    </a>
+    <ul class="menu">
+      <li><a href="#sobre">Sobre nós</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#imoveis">Imóveis</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="btn btn-coral" href="#contato">Pedir proposta</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mobile" id="mobile" aria-label="Menu">
+    <a href="#sobre">Sobre nós</a><a href="#servicos">Serviços</a><a href="#imoveis">Imóveis</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main id="topo">
+<section class="hero" aria-labelledby="h1" style="padding:0">
+  <div class="sun"></div>
+  <svg class="scene" viewBox="0 0 1440 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 215C60 180 110 170 170 205 230 150 270 120 310 140 360 165 400 190 470 160 540 195 620 120 700 130 780 140 840 190 920 170 1000 150 1060 150 1120 160 1200 190 1290 150 1360 150 1440 190V330H0Z" fill="#24627f"/>
+    <path d="M0 240C100 215 200 225 300 215 420 200 520 235 640 225 780 212 860 205 980 220 1100 235 1260 205 1440 225V330H0Z" fill="#164c66"/>
+    <path d="M820 330C820 230 880 180 940 190 1000 200 1040 255 1040 330Z" fill="#0a3d55"/>
+    <path d="M1040 330C1040 268 1070 240 1110 245 1150 250 1175 290 1175 330Z" fill="#0a3d55"/>
+    <path d="M0 255C120 235 240 235 360 255S600 275 720 255 960 235 1080 255 1320 275 1440 255V330H0Z" fill="#0b6a8a"/>
+    <path d="M0 285C120 268 240 268 360 285S600 302 720 285 960 268 1080 285 1320 302 1440 285V330H0Z" fill="#0a5772"/>
+    <path d="M0 310C140 296 280 296 420 310S700 324 840 310 1140 296 1280 310 1400 318 1440 310V330H0Z" fill="#06303f"/>
+    <use href="#palm" x="40" y="130" width="86" height="158"/>
+    <use href="#palm" x="1290" y="150" width="76" height="140"/>
+    <use href="#palm" x="1350" y="190" width="54" height="100"/>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--sun)">Gestão de imóveis por temporada · Rio de Janeiro</span>
+    <h1 id="h1">Seu imóvel rendendo mais, sem dor de cabeça.</h1>
+    <p class="lead">Cuidamos de tudo: anúncio, hóspedes, limpeza e manutenção. Você acompanha os resultados todo mês.</p>
+    <div class="cta">
+      <a class="btn btn-coral" href="#contato">Quero uma proposta</a>
+      <a class="btn btn-ghost" href="#imoveis">Ver imóveis</a>
+    </div>
+    <div class="chips"><span>Copacabana</span><span>Ipanema</span><span>Leblon</span><span>Barra da Tijuca</span></div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <ul>
+      <li><svg><use href="#i-spark"/></svg>Anúncios otimizados</li>
+      <li><svg><use href="#i-shield"/></svg>Imóvel conferido</li>
+      <li><svg><use href="#i-chat"/></svg>Atendimento ao hóspede</li>
+      <li><svg><use href="#i-chart"/></svg>Relatório todo mês</li>
+    </ul>
+  </div>
+</div>
+
+<section id="sobre" aria-labelledby="sobre-t">
+  <div class="wrap about">
+    <div class="art rv" role="img" aria-label="Ilustração de varanda com vista para o mar">
+      <svg viewBox="0 0 320 264" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="vsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a86a8"/><stop offset=".7" stop-color="#f3c58d"/><stop offset="1" stop-color="#f6d9a8"/></linearGradient></defs>
+        <rect width="320" height="264" fill="url(#vsky)"/>
+        <circle cx="220" cy="130" r="34" fill="#ffd77a"/>
+        <path d="M0 150C40 140 80 140 120 150S200 160 240 150 300 142 320 150V264H0Z" fill="#0b6a8a"/>
+        <path d="M0 178C40 168 80 168 120 178S200 188 240 178 300 170 320 178V264H0Z" fill="#0a5772"/>
+        <path d="M150 135C170 110 205 108 230 130 200 124 175 126 150 135z" fill="#073c53" opacity=".7"/>
+        <rect x="0" y="196" width="320" height="68" fill="#efe3cf"/>
+        <rect x="0" y="196" width="320" height="8" fill="#d9c7a6"/>
+        <g stroke="#06303f" stroke-width="4" stroke-linecap="round"><path d="M16 196V150M60 196V150M104 196V150M148 196V150M192 196V150M236 196V150M280 196V150"/><path d="M8 152H312" stroke-width="6"/></g>
+        <path d="M0 0H70L40 110 0 100Z" fill="#fff" opacity=".9"/><path d="M320 0H262L290 118 320 108Z" fill="#fff" opacity=".9"/>
+        <g transform="translate(246 160)"><path d="M0 40h34l-4 24H4z" fill="#ff6b4a"/><path d="M17 40C4 28 4 10 17 0c13 10 13 28 0 40z" fill="#2f8f5b"/><path d="M17 40C30 30 36 18 32 6 20 14 15 26 17 40z" fill="#3fae72"/></g>
+        <rect x="30" y="212" width="120" height="14" rx="7" fill="#26343b"/><rect x="40" y="226" width="6" height="26" fill="#26343b"/><rect x="134" y="226" width="6" height="26" fill="#26343b"/>
+      </svg>
+    </div>
+    <div class="rv">
+      <span class="eyebrow">Sobre nós</span>
+      <h2 id="sobre-t" style="font-size:clamp(1.9rem,5vw,2.9rem);color:var(--deep)">Quem cuida do seu imóvel como se fosse nosso</h2>
+      <p style="color:var(--mute);margin-top:1rem">Somos uma empresa especializada em administrar imóveis por temporada no Rio de Janeiro. Do primeiro anúncio ao último check-out, o proprietário tem uma equipe e um processo claro cuidando do imóvel e dos hóspedes.</p>
+      <ul>
+        <li><i>✓</i><span><b>Transparência:</b> relatório mensal com o que entrou e o que foi gasto.</span></li>
+        <li><i>✓</i><span><b>Confiança:</b> imóvel sempre limpo, conferido e com o hóspede bem atendido.</span></li>
+        <li><i>✓</i><span><b>Contato direto:</b> você fala com uma pessoa, não com um robô.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" class="services" aria-labelledby="serv-t">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">Serviços de gestão</span><h2 id="serv-t">Tudo o que o seu imóvel precisa para render</h2><p>Você escolhe entregar tudo ou só uma parte. Estes são os serviços do exemplo.</p></div>
+    <div class="grid g3">
+      <article class="card rv"><div class="ic"><svg><use href="#i-spark"/></svg></div><h3>Anúncios que vendem</h3><p>Fotos, descrição e publicação nos principais sites de hospedagem, sempre atualizados.</p></article>
+      <article class="card rv"><div class="ic"><svg><use href="#i-price"/></svg></div><h3>Preço certo na hora certa</h3><p>Ajuste de diária conforme alta e baixa temporada, feriados e grandes eventos da cidade.</p></article>
+      <article class="card rv"><div class="ic"><svg><use href="#i-chat"/></svg></div><h3>Atendimento ao hóspede</h3><p>Respostas rápidas, instruções de chegada e suporte durante toda a estadia.</p></article>
+      <article class="card rv"><div class="ic"><svg><use href="#i-key"/></svg></div><h3>Check-in e check-out</h3><p>Entrega de chaves ou código, conferência do imóvel e tudo pronto para o próximo hóspede.</p></article>
+      <article class="card rv"><div class="ic"><svg><use href="#i-tool"/></svg></div><h3>Limpeza e manutenção</h3><p>Limpeza, enxoval e pequenos reparos, com acompanhamento de quem conhece o imóvel.</p></article>
+      <article class="card rv"><div class="ic"><svg><use href="#i-chart"/></svg></div><h3>Relatório mensal</h3><p>Reservas, ganhos e despesas em um resumo simples, para você acompanhar sem esforço.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="steps" aria-labelledby="como-t">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow" style="color:var(--sun)">Como funciona</span><h2 id="como-t">Do primeiro contato às primeiras reservas</h2></div>
+    <div class="grid g3">
+      <div class="step rv"><b>1</b><h3>Conversa e proposta</h3><p>Você conta sobre o imóvel e recebe uma proposta clara, sem letra miúda.</p></div>
+      <div class="step rv"><b>2</b><h3>Preparação</h3><p>Vistoria, fotos e anúncio no ar. O imóvel fica pronto para receber.</p></div>
+      <div class="step rv"><b>3</b><h3>Hóspedes e resultados</h3><p>Cuidamos das reservas e você recebe o relatório todo mês.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="imoveis" aria-labelledby="imo-t">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">Portfólio</span><h2 id="imo-t">Exemplos de imóveis que administramos</h2><p>Filtre por bairro. As imagens abaixo são ilustrações; aqui entram as fotos reais.</p></div>
+    <div class="filters" role="group" aria-label="Filtrar por bairro">
+      <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-f="copacabana" aria-pressed="false">Copacabana</button>
+      <button type="button" data-f="ipanema" aria-pressed="false">Ipanema</button>
+      <button type="button" data-f="leblon" aria-pressed="false">Leblon</button>
+      <button type="button" data-f="barra" aria-pressed="false">Barra</button>
+    </div>
+    <div class="grid g3" id="props">
+
+      <!-- Para usar foto real: <div class="art" data-foto="fotos/nome.jpg"> e o desenho some sozinho. -->
+      <article class="prop rv" data-b="copacabana">
+        <div class="art">
+          <svg viewBox="0 0 320 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração de prédios de frente para a praia de Copacabana">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a86a8"/><stop offset="1" stop-color="#f7cf98"/></linearGradient></defs>
+            <rect width="320" height="210" fill="url(#g1)"/>
+            <circle cx="262" cy="52" r="20" fill="#ffd77a"/>
+            <g><rect x="14" y="52" width="46" height="96" fill="#f6f0e4"/><rect x="14" y="52" width="46" height="96" fill="url(#win)"/>
+               <rect x="66" y="30" width="54" height="118" fill="#fff"/><rect x="66" y="30" width="54" height="118" fill="url(#win)"/><rect x="66" y="30" width="54" height="8" fill="#ff6b4a"/>
+               <rect x="126" y="64" width="44" height="84" fill="#f1e2c6"/><rect x="126" y="64" width="44" height="84" fill="url(#win)"/>
+               <rect x="176" y="44" width="52" height="104" fill="#fff"/><rect x="176" y="44" width="52" height="104" fill="url(#win)"/>
+               <rect x="234" y="72" width="72" height="76" fill="#f6f0e4"/><rect x="234" y="72" width="72" height="76" fill="url(#win)"/></g>
+            <rect y="148" width="320" height="16" fill="#e8c98f"/>
+            <rect y="164" width="320" height="46" fill="url(#calc)"/>
+            <path d="M0 150C60 144 120 156 180 150S280 144 320 150V158H0Z" fill="#127a9b"/>
+          </svg>
+          <span class="tag">Copacabana</span><span class="ex">exemplo</span>
+        </div>
+        <div class="body"><h3>Studio de frente para o mar</h3><div class="meta"><span>1 quarto</span><span>até 3 hóspedes</span><span>vista mar</span></div><a href="#contato">Quero algo assim →</a></div>
+      </article>
+
+      <article class="prop rv" data-b="ipanema">
+        <div class="art">
+          <svg viewBox="0 0 320 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração de apartamento em Ipanema com morros ao fundo">
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b5d7a"/><stop offset=".6" stop-color="#f0a56f"/><stop offset="1" stop-color="#ffd58f"/></linearGradient></defs>
+            <rect width="320" height="210" fill="url(#g2)"/>
+            <circle cx="150" cy="104" r="26" fill="#ffe29a" opacity=".95"/>
+            <path d="M180 140L206 62 224 90 246 46 272 78 300 140Z" fill="#06303f" opacity=".85"/>
+            <path d="M0 140C80 130 160 150 240 140S300 134 320 140V210H0Z" fill="#127a9b"/>
+            <path d="M0 168C80 158 160 176 240 168S300 162 320 168V210H0Z" fill="#0a5772"/>
+            <rect x="38" y="64" width="92" height="104" rx="3" fill="#fff"/><rect x="38" y="64" width="92" height="104" fill="url(#win)"/>
+            <g fill="#ff6b4a"><rect x="34" y="94" width="100" height="5"/><rect x="34" y="128" width="100" height="5"/></g>
+            <rect x="84" y="148" width="22" height="20" fill="#ff6b4a"/>
+            <rect x="0" y="176" width="320" height="34" fill="#f1dcae"/>
+            <use href="#palm" x="230" y="104" width="52" height="96"/>
+          </svg>
+          <span class="tag">Ipanema</span><span class="ex">exemplo</span>
+        </div>
+        <div class="body"><h3>Apartamento a poucos passos da praia</h3><div class="meta"><span>2 quartos</span><span>até 5 hóspedes</span><span>perto da praia</span></div><a href="#contato">Quero algo assim →</a></div>
+      </article>
+
+      <article class="prop rv" data-b="leblon">
+        <div class="art">
+          <svg viewBox="0 0 320 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração de cobertura com varanda ao entardecer no Leblon">
+            <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2a4a"/><stop offset=".55" stop-color="#8a4f7d"/><stop offset="1" stop-color="#ff9d6c"/></linearGradient></defs>
+            <rect width="320" height="210" fill="url(#g3)"/>
+            <g fill="#fff"><circle cx="30" cy="24" r="1.4"/><circle cx="90" cy="14" r="1.2"/><circle cx="150" cy="30" r="1.5"/><circle cx="220" cy="18" r="1.3"/><circle cx="286" cy="34" r="1.4"/><circle cx="256" cy="52" r="1"/></g>
+            <path d="M0 150C60 142 120 158 180 150S270 144 320 150V210H0Z" fill="#0b4968"/>
+            <rect x="60" y="86" width="140" height="124" fill="#2a3b4d"/><rect x="60" y="86" width="140" height="124" fill="url(#winl)" opacity=".9"/>
+            <rect x="48" y="62" width="164" height="26" fill="#3a4f66"/>
+            <g stroke="#e9eef2" stroke-width="2.4"><path d="M52 62V44M72 62V44M92 62V44M112 62V44M132 62V44M152 62V44M172 62V44M192 62V44M208 62V44"/><path d="M50 46H210"/></g>
+            <rect x="74" y="50" width="50" height="12" rx="6" fill="#ffd77a"/>
+            <g><circle cx="176" cy="52" r="9" fill="#2f8f5b"/><circle cx="188" cy="48" r="8" fill="#3fae72"/><rect x="170" y="52" width="24" height="10" fill="#ff6b4a"/></g>
+            <rect x="214" y="110" width="76" height="100" fill="#243546"/><rect x="214" y="110" width="76" height="100" fill="url(#winl)" opacity=".55"/>
+          </svg>
+          <span class="tag">Leblon</span><span class="ex">exemplo</span>
+        </div>
+        <div class="body"><h3>Cobertura com varanda</h3><div class="meta"><span>3 quartos</span><span>até 7 hóspedes</span><span>terraço</span></div><a href="#contato">Quero algo assim →</a></div>
+      </article>
+
+      <article class="prop rv" data-b="barra">
+        <div class="art">
+          <svg viewBox="0 0 320 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração de condomínio com piscina e palmeiras na Barra da Tijuca">
+            <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a9cc0"/><stop offset="1" stop-color="#bfe8dc"/></linearGradient></defs>
+            <rect width="320" height="210" fill="url(#g4)"/>
+            <circle cx="40" cy="44" r="20" fill="#ffe29a"/>
+            <rect x="88" y="26" width="58" height="122" fill="#fff"/><rect x="88" y="26" width="58" height="122" fill="url(#wint)"/>
+            <rect x="154" y="48" width="54" height="100" fill="#f1e8d4"/><rect x="154" y="48" width="54" height="100" fill="url(#wint)"/>
+            <rect x="216" y="76" width="82" height="72" fill="#fff"/><rect x="216" y="76" width="82" height="72" fill="url(#wint)"/>
+            <rect x="88" y="26" width="58" height="7" fill="#ff6b4a"/>
+            <rect y="148" width="320" height="62" fill="#9bd1a6"/>
+            <path d="M40 176C40 164 70 160 120 160S220 164 220 176 190 196 130 196 40 188 40 176Z" fill="#2fb3d6"/>
+            <path d="M60 176C90 170 160 170 200 176" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+            <use href="#palm" x="14" y="104" width="52" height="96"/>
+            <use href="#palm" x="244" y="110" width="46" height="86"/>
+          </svg>
+          <span class="tag">Barra da Tijuca</span><span class="ex">exemplo</span>
+        </div>
+        <div class="body"><h3>Apartamento em condomínio com lazer</h3><div class="meta"><span>2 quartos</span><span>até 6 hóspedes</span><span>piscina</span></div><a href="#contato">Quero algo assim →</a></div>
+      </article>
+    </div>
+    <p class="note">Exemplo ilustrativo. Os imóveis, bairros e fotos reais da empresa entram aqui.</p>
+  </div>
+</section>
+
+<section class="audience" aria-labelledby="pub-t">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">Para quem é</span><h2 id="pub-t">Bom para quem tem o imóvel e para quem se hospeda</h2></div>
+    <div class="two">
+      <div class="box own rv"><h3>Para proprietários</h3><ul><li>Seu imóvel rendendo sem você precisar atender hóspedes</li><li>Relatório mensal claro</li><li>Equipe cuidando de limpeza e manutenção</li><li>Um contato direto para tirar dúvidas</li></ul></div>
+      <div class="box guest rv"><h3>Para hóspedes</h3><ul><li>Imóvel limpo e conferido antes da chegada</li><li>Instruções claras de check-in</li><li>Suporte rápido durante a estadia</li><li>Imóveis em bairros conhecidos do Rio</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas" aria-labelledby="faq-t">
+  <div class="wrap" style="max-width:800px">
+    <div class="sec-head rv"><span class="eyebrow">Dúvidas</span><h2 id="faq-t">Perguntas frequentes</h2></div>
+    <details class="rv"><summary>Preciso entregar o imóvel mobiliado?</summary><p>Em geral sim, para receber hóspedes. Na conversa inicial nós avaliamos o que falta e combinamos o melhor caminho com você.</p></details>
+    <details class="rv"><summary>Como funciona o pagamento?</summary><p>Este texto é um exemplo. Aqui a empresa descreve como cobra pelos serviços (por exemplo, uma porcentagem das reservas) e quando repassa o valor ao proprietário.</p></details>
+    <details class="rv"><summary>Posso usar meu imóvel quando quiser?</summary><p>Esta é uma resposta de exemplo. A empresa explica aqui como o proprietário bloqueia datas para uso próprio.</p></details>
+    <details class="rv"><summary>Em quais bairros vocês atuam?</summary><p>O exemplo mostra Copacabana, Ipanema, Leblon e Barra da Tijuca. A lista real entra aqui.</p></details>
+  </div>
+</section>
+
+<section id="contato" class="contact" aria-labelledby="cont-t">
+  <div class="wrap cwrap">
+    <div class="rv">
+      <span class="eyebrow" style="color:var(--sun)">Contato</span>
+      <h2 id="cont-t" style="font-size:clamp(1.9rem,5vw,2.9rem)">Vamos conversar sobre o seu imóvel?</h2>
+      <p style="color:#c3dfe6;margin-top:.9rem">Conte um pouco sobre o imóvel e a gente retorna com uma proposta.</p>
+      <div class="info">
+        <div><small>WhatsApp</small>(21) 00000-0000</div>
+        <div><small>E-mail</small>contato@suaempresa.com.br</div>
+        <div><small>Atendimento</small>Rio de Janeiro, RJ</div>
+      </div>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <div class="row">
+        <label>Nome<input name="nome" autocomplete="name" required></label>
+        <label>WhatsApp<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 9..." required></label>
+      </div>
+      <div class="row">
+        <label>Eu sou
+          <select name="perfil"><option>Proprietário de imóvel</option><option>Quero me hospedar</option></select>
+        </label>
+        <label>Bairro do imóvel
+          <select name="bairro"><option>Copacabana</option><option>Ipanema</option><option>Leblon</option><option>Barra da Tijuca</option><option>Outro</option></select>
+        </label>
+      </div>
+      <label>Mensagem<textarea name="msg" placeholder="Conte sobre o imóvel ou sobre o que você procura"></textarea></label>
+      <div class="err" id="err" role="alert">Preencha o nome e o WhatsApp para enviar.</div>
+      <button class="btn btn-coral" type="submit">Enviar mensagem</button>
+      <div class="ok" id="ok" role="status">Mensagem enviada! Na versão final, ela chega por e-mail ou WhatsApp da empresa.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Maré Alta Temporada (nome de exemplo) · Rio de Janeiro</span>
+    <a href="#topo">Voltar ao topo ↑</a>
+  </div>
+</footer>
+
+<a class="fab" href="#contato" aria-label="Pedir proposta"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'), mob=document.getElementById('mobile');
+  burger.addEventListener('click',function(){
+    var o=mob.classList.toggle('open'); burger.setAttribute('aria-expanded',o?'true':'false');
+  });
+  mob.addEventListener('click',function(e){ if(e.target.tagName==='A'){ mob.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }});
+
+  // filtro de bairros
+  var btns=document.querySelectorAll('.filters button'), props=document.querySelectorAll('.prop');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      var f=b.getAttribute('data-f');
+      props.forEach(function(p){ p.hidden = !(f==='todos' || p.getAttribute('data-b')===f); });
+    });
+  });
+
+  // fotos reais: se o card tiver data-foto, troca o desenho pela foto
+  document.querySelectorAll('.art[data-foto]').forEach(function(a){
+    a.style.backgroundImage='url("'+a.getAttribute('data-foto')+'")';
+    var s=a.querySelector('svg'); if(s) s.style.display='none';
+  });
+
+  // formulário (demonstração)
+  var form=document.getElementById('form'), ok=document.getElementById('ok'), err=document.getElementById('err');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=form.nome.value.trim(), t=form.tel.value.replace(/\D/g,'');
+    ok.style.display='none';
+    if(!n || t.length<10){ err.style.display='block'; return; }
+    err.style.display='none'; ok.style.display='block'; form.reset();
+  });
+
+  // entrada suave dos blocos
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }); },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+})();
+</script>
+</body>
+</html>
